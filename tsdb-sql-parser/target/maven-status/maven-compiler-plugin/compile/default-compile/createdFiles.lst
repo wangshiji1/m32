@@ -1,0 +1,5 @@
+com\tsdb\sqlparser\QueryGenerator$1.class
+com\tsdb\sqlparser\QueryGenerator.class
+com\tsdb\sqlparser\UnifiedQueryParser.class
+com\tsdb\sqlparser\optimizer\QueryOptimizer.class
+com\tsdb\sqlparser\optimizer\OptimizationResult.class

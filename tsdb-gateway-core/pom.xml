@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.tsdb</groupId>
+        <artifactId>tsdb-gateway</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>tsdb-gateway-core</artifactId>
+    <name>TSDB Gateway Core</name>
+    <description>核心网关模块 - 整合所有模块，提供 REST API</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.tsdb</groupId>
+            <artifactId>tsdb-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.tsdb</groupId>
+            <artifactId>tsdb-sql-parser</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.tsdb</groupId>
+            <artifactId>tsdb-protocol-adapter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.tsdb</groupId>
+            <artifactId>tsdb-query-router</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.tsdb</groupId>
+            <artifactId>tsdb-result-merger</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.tsdb</groupId>
+            <artifactId>tsdb-auth</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.tsdb</groupId>
+            <artifactId>tsdb-cache</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.sun.net.httpserver</groupId>
+            <artifactId>http</artifactId>
+            <version>20070405</version>
+            <scope>system</scope>
+            <systemPath>${java.home}/jmods/jdk.httpserver.jmod</systemPath>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.tsdb.gateway.TsdbGatewayApplication</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

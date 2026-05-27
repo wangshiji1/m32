@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.tsdb</groupId>
+        <artifactId>tsdb-gateway</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>tsdb-sql-parser</artifactId>
+    <name>TSDB SQL Parser</name>
+    <description>SQL 解析模块 - 统一查询语法解析</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.tsdb</groupId>
+            <artifactId>tsdb-common</artifactId>
+        </dependency>
+    </dependencies>
+</project>

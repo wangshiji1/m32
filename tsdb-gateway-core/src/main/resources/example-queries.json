@@ -1,0 +1,129 @@
+{
+  "simpleQueries": [
+    {
+      "name": "查询所有字段",
+      "description": "从所有数据源查询 metric_name 的最近1小时数据",
+      "sql": "SELECT * FROM metric_name WHERE time >= now() - 1h"
+    },
+    {
+      "name": "查询指定字段",
+      "description": "查询指定字段 value 和 count",
+      "sql": "SELECT value, count FROM metric_name WHERE time >= now() - 1h"
+    },
+    {
+      "name": "带标签过滤",
+      "description": "查询主机为 server-01 的 CPU 使用率",
+      "sql": "SELECT usage FROM cpu_usage WHERE host = 'server-01' AND time >= now() - 15m"
+    },
+    {
+      "name": "聚合查询",
+      "description": "查询平均 CPU 使用率",
+      "sql": "SELECT AVG(usage) FROM cpu_usage WHERE time >= now() - 1h"
+    },
+    {
+      "name": "降采样查询",
+      "description": "按5分钟间隔降采样查询",
+      "sql": "SELECT AVG(usage) FROM cpu_usage WHERE time >= now() - 1h GROUP BY time(5m)"
+    },
+    {
+      "name": "分页查询",
+      "description": "限制返回100条记录",
+      "sql": "SELECT * FROM metric_name WHERE time >= now() - 1h LIMIT 100"
+    },
+    {
+      "name": "指定数据源",
+      "description": "仅从 InfluxDB 查询",
+      "sql": "SELECT * FROM metric_name WHERE time >= now() - 1h SOURCE(influxdb)"
+    },
+    {
+      "name": "多数据源查询",
+      "description": "从 InfluxDB 和 Prometheus 查询",
+      "sql": "SELECT * FROM metric_name WHERE time >= now() - 1h SOURCE(influxdb, prometheus)"
+    },
+    {
+      "name": "禁用缓存",
+      "description": "禁用查询缓存",
+      "sql": "SELECT * FROM metric_name WHERE time >= now() - 1h CACHE FALSE"
+    },
+    {
+      "name": "设置缓存过期",
+      "description": "设置缓存过期时间为600秒",
+      "sql": "SELECT * FROM metric_name WHERE time >= now() - 1h CACHE 600"
+    }
+  ],
+  "complexQueries": [
+    {
+      "name": "复杂条件查询",
+      "description": "多条件组合查询",
+      "sql": "SELECT AVG(value) FROM temperature WHERE region = 'east' AND sensor_type = 'temp' AND time >= now() - 6h GROUP BY time(15m) SOURCE(influxdb, timescaledb) LIMIT 200"
+    },
+    {
+      "name": "时间范围查询",
+      "description": "指定绝对时间范围查询",
+      "sql": "SELECT MAX(value) FROM network_traffic WHERE time >= 1700000000000 AND time <= 1700600000000 GROUP BY time(1h)"
+    },
+    {
+      "name": "跨库聚合查询",
+      "description": "从多个时序库聚合同一指标",
+      "sql": "SELECT SUM(requests) FROM http_requests WHERE service = 'api-gateway' AND time >= now() - 24h GROUP BY time(1h) SOURCE(influxdb, timescaledb, prometheus)"
+    }
+  ],
+  "apiExamples": {
+    "queryByPost": {
+      "method": "POST",
+      "url": "http://localhost:8080/api/query",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <token>"
+      },
+      "body": {
+        "metric": "cpu_usage",
+        "fields": ["usage"],
+        "tags": {
+          "host": "server-01"
+        },
+        "timeRange": {
+          "relativeStart": "-1h"
+        },
+        "aggregation": "AVG",
+        "aggregationField": "usage",
+        "downsampling": {
+          "interval": "5m",
+          "aggregationFunction": "avg"
+        },
+        "pagination": {
+          "offset": 0,
+          "limit": 100
+        },
+        "useCache": true,
+        "cacheTimeoutSeconds": 300
+      }
+    },
+    "queryByGet": {
+      "method": "GET",
+      "url": "http://localhost:8080/api/query?q=SELECT%20AVG(usage)%20FROM%20cpu_usage%20WHERE%20time%20%3E%3D%20now()%20-%201h%20GROUP%20BY%20time(5m)"
+    },
+    "addDataSource": {
+      "method": "POST",
+      "url": "http://localhost:8080/api/datasources",
+      "body": {
+        "name": "New-InfluxDB",
+        "type": "INFLUXDB",
+        "host": "192.168.1.100",
+        "port": 8086,
+        "database": "metrics",
+        "username": "admin",
+        "password": "password",
+        "enabled": true
+      }
+    },
+    "login": {
+      "method": "POST",
+      "url": "http://localhost:8080/api/auth/login",
+      "body": {
+        "username": "admin",
+        "password": "admin"
+      }
+    }
+  }
+}

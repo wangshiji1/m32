@@ -1,0 +1,55 @@
+{
+  "server": {
+    "port": 8080
+  },
+  "auth": {
+    "enabled": true,
+    "jwtSecret": "tsdb-gateway-secret-key-must-be-at-least-32-characters",
+    "jwtExpirationMs": 3600000
+  },
+  "cache": {
+    "redis": {
+      "host": "localhost",
+      "port": 6379,
+      "password": ""
+    },
+    "defaultTtlSeconds": 300
+  },
+  "dataSources": [
+    {
+      "id": "influxdb-01",
+      "name": "InfluxDB-Server1",
+      "type": "INFLUXDB",
+      "host": "localhost",
+      "port": 8086,
+      "database": "telegraf",
+      "username": "admin",
+      "password": "admin",
+      "timeoutMs": 5000,
+      "enabled": true
+    },
+    {
+      "id": "timescaledb-01",
+      "name": "TimescaleDB-Server1",
+      "type": "TIMESCALEDB",
+      "host": "localhost",
+      "port": 5432,
+      "database": "tsdb_data",
+      "username": "postgres",
+      "password": "postgres",
+      "timeoutMs": 5000,
+      "enabled": true
+    },
+    {
+      "id": "prometheus-01",
+      "name": "Prometheus-Server1",
+      "type": "PROMETHEUS",
+      "host": "localhost",
+      "port": 9090,
+      "database": "",
+      "token": "",
+      "timeoutMs": 5000,
+      "enabled": true
+    }
+  ]
+}
